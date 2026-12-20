@@ -388,6 +388,14 @@ mapping.register({
         options = { silent = false },
         description = "Copy current file and line to clipboard",
     },
+    {
+        -- doppio Esc: il singolo Esc resta ai programmi nel terminale (dopo timeoutlen)
+        mode = { "t" },
+        lhs = "<Esc><Esc>",
+        rhs = [[<C-\><C-n>]],
+        options = {},
+        description = "Exit terminal mode",
+    },
 })
 --}}} Copy & Paste
 
