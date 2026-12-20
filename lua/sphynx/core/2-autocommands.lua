@@ -53,13 +53,13 @@ utils.define_augroups({
             },
         },
         {
-            event = "TextYankPost",
+            event = { "TextYankPost", "TextPutPost" },
             opts = {
                 pattern = "*",
                 callback = function()
-                    vim.hl.on_yank({ higroup = "IncSearch", timeout = 1000, on_visual = true })
+                    vim.hl.hl_op({ higroup = "IncSearch", timeout = 1000, on_visual = true })
                 end,
-                desc = "Highlight on yank",
+                desc = "Highlight on yank and put",
             },
         },
         {
