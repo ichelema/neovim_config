@@ -7,7 +7,11 @@ utils.define_augroups({
             opts = {
                 pattern = "*",
                 callback = function()
-                    vim.api.nvim_set_current_dir(vim.fn.expand("%:p:h"))
+                    -- term://, URL o cartella non ancora creata: resta nella cwd
+                    local dir = vim.fn.expand("%:p:h")
+                    if vim.fn.isdirectory(dir) == 1 then
+                        vim.api.nvim_set_current_dir(dir)
+                    end
                 end,
                 desc = "When open Neovim with file set current dir to file",
             },
