@@ -579,7 +579,7 @@ M.configs = {
             local preview = require("nvim-tree-preview")
 
             local function opts(desc)
-                return { desc = "nvim-tree: " .. desc, buffer = bufnr, noremap = true, silent = true, nowait = true }
+                return { desc = "nvim-tree: " .. desc, buf = bufnr, noremap = true, silent = true, nowait = true }
             end
 
             -- Default mappings. Feel free to modify or remove as you wish.

@@ -285,7 +285,7 @@ M.configs = {
                         vim.api.nvim_win_close(help_win, true)
                         help_win = nil
                     end
-                end, { buffer = buf, nowait = true, silent = true })
+                end, { buf = buf, nowait = true, silent = true })
             end
         end
 
@@ -294,7 +294,7 @@ M.configs = {
             pattern = "qf",
             callback = function()
                 vim.keymap.set("n", "?", show_qf_help, {
-                    buffer = 0,
+                    buf = 0,
                     nowait = true,
                     silent = true,
                     desc = "Mostra comandi QuickFix",
