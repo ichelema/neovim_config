@@ -724,6 +724,27 @@ M.configs = {
                                 filter_rules = {
                                     file_path_contains = { "nvim-tree-preview://" },
                                 },
+                                -- Il filtro di default scarta buftype=nofile, ma :Sayonara! sull'ultimo
+                                -- file lascia proprio uno scratch nofile: senza questa eccezione non
+                                -- resta nessuna finestra ("No windows left to pick after filtering").
+                                filter_func = function(windows, rules)
+                                    local filter = require("window-picker.filters.default-window-filter"):new()
+                                    filter:set_config(rules)
+                                    local kept = filter:filter_windows(windows)
+                                    for _, win in ipairs(windows) do
+                                        local buf = vim.api.nvim_win_get_buf(win)
+                                        if
+                                            not vim.tbl_contains(kept, win)
+                                            and vim.api.nvim_win_get_config(win).relative == ""
+                                            and vim.bo[buf].buftype == "nofile"
+                                            and vim.bo[buf].filetype == ""
+                                            and vim.api.nvim_buf_get_name(buf) == ""
+                                        then
+                                            table.insert(kept, win)
+                                        end
+                                    end
+                                    return kept
+                                end,
                             })
                         end,
                         -- chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890",
